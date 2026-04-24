@@ -8,7 +8,22 @@ import AttendanceRegister from './pages/AttendanceRegister'
 import Reports from './pages/Reports'
 import Profile from './pages/Profile'
 
-function App() {
+function ProtectedPage({ authEnabled, children }) {
+  if (!authEnabled) {
+    return children
+  }
+
+  return (
+    <>
+      <SignedIn>{children}</SignedIn>
+      <SignedOut>
+        <RedirectToSignIn />
+      </SignedOut>
+    </>
+  )
+}
+
+function App({ authEnabled = true }) {
   return (
     <Router>
       <Toaster position="top-right" />
@@ -18,80 +33,55 @@ function App() {
         <Route
           path="/dashboard"
           element={
-            <>
-              <SignedIn>
-                <DashboardLayout>
-                  <Dashboard />
-                </DashboardLayout>
-              </SignedIn>
-              <SignedOut>
-                <RedirectToSignIn />
-              </SignedOut>
-            </>
+            <ProtectedPage authEnabled={authEnabled}>
+              <DashboardLayout authEnabled={authEnabled}>
+                <Dashboard />
+              </DashboardLayout>
+            </ProtectedPage>
           }
         />
         
         <Route
           path="/staff"
           element={
-            <>
-              <SignedIn>
-                <DashboardLayout>
-                  <StaffManagement />
-                </DashboardLayout>
-              </SignedIn>
-              <SignedOut>
-                <RedirectToSignIn />
-              </SignedOut>
-            </>
+            <ProtectedPage authEnabled={authEnabled}>
+              <DashboardLayout authEnabled={authEnabled}>
+                <StaffManagement />
+              </DashboardLayout>
+            </ProtectedPage>
           }
         />
         
         <Route
           path="/attendance"
           element={
-            <>
-              <SignedIn>
-                <DashboardLayout>
-                  <AttendanceRegister />
-                </DashboardLayout>
-              </SignedIn>
-              <SignedOut>
-                <RedirectToSignIn />
-              </SignedOut>
-            </>
+            <ProtectedPage authEnabled={authEnabled}>
+              <DashboardLayout authEnabled={authEnabled}>
+                <AttendanceRegister />
+              </DashboardLayout>
+            </ProtectedPage>
           }
         />
         
         <Route
           path="/reports"
           element={
-            <>
-              <SignedIn>
-                <DashboardLayout>
-                  <Reports />
-                </DashboardLayout>
-              </SignedIn>
-              <SignedOut>
-                <RedirectToSignIn />
-              </SignedOut>
-            </>
+            <ProtectedPage authEnabled={authEnabled}>
+              <DashboardLayout authEnabled={authEnabled}>
+                <Reports />
+              </DashboardLayout>
+            </ProtectedPage>
           }
         />
         
         <Route
           path="/profile"
           element={
-            <>
-              <SignedIn>
-                <DashboardLayout>
-                  <Profile />
-                </DashboardLayout>
-              </SignedIn>
-              <SignedOut>
-                <RedirectToSignIn />
-              </SignedOut>
-            </>
+            <ProtectedPage authEnabled={authEnabled}>
+              <DashboardLayout authEnabled={authEnabled}>
+                <Profile />
+              </DashboardLayout>
+            </ProtectedPage>
           }
         />
       </Routes>

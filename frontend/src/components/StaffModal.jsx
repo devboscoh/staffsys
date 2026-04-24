@@ -11,7 +11,7 @@ export default function StaffModal({ isOpen, onClose, staff }) {
     department: '',
     email: '',
     leaveBalances: {
-      annual: 21,
+      annual: 30,
       sick: 14,
       study: 0,
       compassionate: 7

@@ -20,13 +20,10 @@ const navigation = [
   { name: 'Profile', href: '/profile', icon: User },
 ]
 
-export default function DashboardLayout({ children }) {
+function LayoutShell({ children, userRole, showUserButton }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const location = useLocation()
-  const { user } = useUser()
-  
-  const userRole = user?.publicMetadata?.role || 'staff'
-  
+
   const filteredNavigation = navigation.filter(item => 
     !item.roles || item.roles.includes(userRole)
   )
@@ -109,7 +106,7 @@ export default function DashboardLayout({ children }) {
           <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
             <div className="flex flex-1" />
             <div className="flex items-center gap-x-4 lg:gap-x-6">
-              <UserButton afterSignOutUrl="/" />
+              {showUserButton ? <UserButton afterSignOutUrl="/" /> : null}
             </div>
           </div>
         </div>
@@ -122,4 +119,31 @@ export default function DashboardLayout({ children }) {
       </div>
     </div>
   )
+}
+
+function ClerkDashboardLayout({ children }) {
+  const { user } = useUser()
+  const userRole = user?.publicMetadata?.role || 'staff'
+
+  return (
+    <LayoutShell userRole={userRole} showUserButton>
+      {children}
+    </LayoutShell>
+  )
+}
+
+function GuestDashboardLayout({ children }) {
+  return (
+    <LayoutShell userRole="staff" showUserButton={false}>
+      {children}
+    </LayoutShell>
+  )
+}
+
+export default function DashboardLayout({ children, authEnabled = true }) {
+  if (!authEnabled) {
+    return <GuestDashboardLayout>{children}</GuestDashboardLayout>
+  }
+
+  return <ClerkDashboardLayout>{children}</ClerkDashboardLayout>
 }
