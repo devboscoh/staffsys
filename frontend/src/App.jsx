@@ -7,6 +7,7 @@ import StaffManagement from './pages/StaffManagement'
 import AttendanceRegister from './pages/AttendanceRegister'
 import Reports from './pages/Reports'
 import Profile from './pages/Profile'
+import UserManagement from './pages/UserManagement'
 
 function ProtectedPage({ authEnabled, children }) {
   if (!authEnabled) {
@@ -73,7 +74,21 @@ function App({ authEnabled = true }) {
             </ProtectedPage>
           }
         />
-        
+        <Route
+  path="/users"
+  element={
+    <>
+      <SignedIn>
+        <DashboardLayout>
+          <UserManagement />
+        </DashboardLayout>
+      </SignedIn>
+      <SignedOut>
+        <RedirectToSignIn />
+      </SignedOut>
+    </>
+  }
+/>
         <Route
           path="/profile"
           element={

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { UserButton, useUser } from '@clerk/clerk-react'
 import { 
+  Shield,
   LayoutDashboard, 
   Users, 
   CalendarCheck, 
@@ -18,6 +19,7 @@ const navigation = [
   { name: 'Attendance Register', href: '/attendance', icon: CalendarCheck, roles: ['admin', 'clerk'] },
   { name: 'Reports', href: '/reports', icon: BarChart3, roles: ['admin', 'clerk'] },
   { name: 'Profile', href: '/profile', icon: User },
+  { name: 'User Management', href: '/users', icon: Shield, roles: ['admin'] }
 ]
 
 function LayoutShell({ children, userRole, showUserButton }) {

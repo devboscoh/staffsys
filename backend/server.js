@@ -12,6 +12,7 @@ import staffRoutes from './routes/staffRoutes.js';
 import attendanceRoutes from './routes/attendanceRoutes.js';
 import reportRoutes from './routes/reportRoutes.js';
 import webhookRoutes from './routes/webhookRoutes.js';
+import userRoutes from './routes/userRoutes.js';
 
 dotenv.config();
 
@@ -38,7 +39,7 @@ app.use('/api/webhooks', webhookRoutes);
 app.use('/api/staff', ClerkExpressRequireAuth(), staffRoutes);
 app.use('/api/attendance', ClerkExpressRequireAuth(), attendanceRoutes);
 app.use('/api/reports', ClerkExpressRequireAuth(), reportRoutes);
-
+app.use('/api/users', ClerkExpressRequireAuth(), userRoutes);
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error(err.stack);
